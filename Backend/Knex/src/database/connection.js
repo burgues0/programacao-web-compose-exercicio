@@ -5,12 +5,11 @@ const db = knex({
   client: 'pg', // Define o PostgreSQL como driver
   // Objeto de configuração da rede e autenticação
   connection: {
-    host: '127.0.0.1', 
-    port: 5433,  
-    // Credenciais de acesso ao container Docker/Banco
-    user: 'admin', 
-    password: 'admin', 
-    database: 'db_gestao_escolar' // Nome da database que sera utilizado
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
   }
 });
 module.exports = db;
